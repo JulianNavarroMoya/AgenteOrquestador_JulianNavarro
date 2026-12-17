@@ -34,6 +34,7 @@ public class ChatConsola {
                 }
 
                 try {
+                    System.out.println("(pensando...)");
                     String respuesta = modelo.chat(entrada);
                     System.out.println("IA> " + respuesta);
                 } catch (RuntimeException ex) {

@@ -4,6 +4,8 @@ import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.ollama.OllamaChatModel;
 import dev.langchain4j.model.openai.OpenAiChatModel;
 
+import java.time.Duration;
+
 /**
  * Devuelve un {@link ChatModel} según el proveedor elegido.
  * El resto de la aplicación solo conoce la interfaz ChatModel, no el proveedor concreto.
@@ -21,6 +23,9 @@ public class ModeloChatFactory {
     private static final String GROQ_URL = "https://api.groq.com/openai/v1";
     private static final String GROQ_MODELO = "llama-3.1-8b-instant";
 
+    // Un modelo local en CPU puede tardar bastante en responder: por defecto el cliente corta antes
+    private static final Duration TIMEOUT = Duration.ofMinutes(5);
+
     private ModeloChatFactory() {}
 
     public static ChatModel crear(Proveedor proveedor) {
@@ -28,6 +33,7 @@ public class ModeloChatFactory {
             case OLLAMA -> OllamaChatModel.builder()
                     .baseUrl(OLLAMA_URL)
                     .modelName(OLLAMA_MODELO)
+                    .timeout(TIMEOUT)
                     .build();
 
             case GROQ -> {
@@ -39,6 +45,7 @@ public class ModeloChatFactory {
                         .apiKey(apiKey)
                         .baseUrl(GROQ_URL)
                         .modelName(GROQ_MODELO)
+                        .timeout(TIMEOUT)
                         .build();
             }
         };
